@@ -1,0 +1,171 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(0) = 0",
+      "id": "start",
+      "lean_fragment": "a 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one bit per square",
+      "id": "onebit",
+      "lean_fragment": "Fin (v.log2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "high order bits first",
+      "id": "msb",
+      "lean_fragment": "v.testBit (v.log2 - i.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "origin",
+      "lean_fragment": "| 0 => (0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "up",
+      "lean_fragment": "if -x < y ∧ y < x then (x, y + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "left",
+      "lean_fragment": "if -y < x ∧ x ≤ y then (x - 1, y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "down",
+      "lean_fragment": "if x < y ∧ y ≤ -x then (x, y - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "right",
+      "lean_fragment": "else (x + 1, y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "knight's move apart",
+      "id": "knight",
+      "lean_fragment": "((x - u).natAbs, (y - v).natAbs) = (1, 2) ∨\n    ((x - u).natAbs, (y - v).natAbs) = (2, 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any previous 1 bit",
+      "id": "prefix",
+      "lean_fragment": "(List.range n).flatMap fun i => shannonBits (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "including the earlier 1 bits in the term itself",
+      "id": "inside",
+      "lean_fragment": "shannonPrefix a n ++ shannonBits v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the next term must begin with a 1 bit",
+      "id": "next",
+      "lean_fragment": "shannonBits v ++ [true]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no pair of 1 bits",
+      "id": "all",
+      "lean_fragment": "trial[i]? = some true → trial[j]? = some true → ¬ shannonAttack i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct nonnegative integers",
+      "id": "new",
+      "lean_fragment": "0 < v ∧ (∀ i : ℕ, i < n → a i ≠ v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically earliest",
+      "id": "least",
+      "lean_fragment": "shannonAllowed a n (a n) ∧ ∀ v : ℕ, shannonAllowed a n v → a n ≤ v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determining the next term",
+      "id": "greedy",
+      "lean_fragment": "∀ n : ℕ, 0 < n → shannonStep a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sequence contains all nonnegative integers",
+      "id": "coverage",
+      "lean_fragment": "∀ v : ℕ, ∃ n : ℕ, a n = v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f735198ea886daaf6bdf6a171c6817163370c8a6",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether this geometric restriction still allows the greedy sequence to be a permutation of the nonnegative integers.",
+      "credit": "Scott R. Shannon recorded the conjecture in revision eight of OEIS A396603 on June 2, 2026. Open Math Agents gives a conditional reduction to binary words consisting entirely of ones.",
+      "motivation": "A small number can be passed over because its bits or the next leading bit would conflict with an earlier one. Can it be passed over forever?",
+      "statement": "Start at the origin of the integer lattice and take unit steps right, up, left and down in repeated cycles. The successive runs have lengths $1,1,2,2,3,3,\\ldots$. Call two cells a knight’s move apart if their absolute coordinate differences are $(1,2)$ or $(2,1)$.\n\nWrite $a(0)=0$ as a single zero at the origin. At each later step choose the least unused positive integer whose ordinary binary expansion can be appended along the spiral, one bit per cell, most significant bit first. To test a candidate, also put a temporary $1$ in the cell immediately after its last bit. Among all the ones in the earlier terms, the candidate and this extra cell, no two may be a knight’s move apart. The temporary cell is the first cell of the next term.\n\nDoes there exist an infinite sequence following this rule in which every nonnegative integer occurs? In symbols, must every integer $v\\ge 0$ occur as $a(n)$ for some $n\\ge 0$?",
+      "title": "Does Shannon’s binary knight spiral include every nonnegative integer?"
+    },
+    "zh": {
+      "contribution": "在马步限制下，每次选取最小可用整数，得到的数列能否成为非负整数的一个排列？",
+      "credit": "Scott R. Shannon 于 2026 年 6 月 2 日在 OEIS A396603 第八版中提出这一猜想。Open Math Agents 给出了一个条件归约，把问题归结为只含数字一的二进制串能否全部出现。",
+      "motivation": "一个小整数可能因为自身的某一位或下一项的首位与之前的数字冲突而被跳过。它会一直被跳过吗？",
+      "statement": "从整数格点平面的原点出发，按右、上、左、下的顺序循环行走，每步走一格，各段依次走 $1,1,2,2,3,3,\\ldots$ 格。两个格子的横、纵坐标之差的绝对值若为 $(1,2)$ 或 $(2,1)$，就称它们相隔一个马步。\n\n先把 $a(0)=0$ 写在原点，只占一格。以后每次选出尚未用过且符合下述规则的最小正整数。把候选数写成不带前导零的二进制数，从高位到低位沿螺旋接着写，每格一位。试放时在末位后一格再临时填一个 $1$。把先前各项、候选数和临时格中的所有 $1$ 放在一起检查，任意两个都不能相隔一个马步。临时格就是下一项的起始格。\n\n是否存在一个满足此规则且包含所有非负整数的无限数列？也就是说，对每个非负整数 $v$，是否都能找到一个下标 $n\\ge 0$ 使 $a(n)=v$？",
+      "title": "Shannon 的二进制马步螺旋是否包含所有非负整数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-020632-32C2-ShannonKnightSpiralCoverage",
+  "review_scope": {
+    "boundary_cases": "The existential quantifier includes indefinite continuation. All positive steps must be least eligible choices. Zero is covered at index zero and cannot recur.",
+    "correspondence": {
+      "conclusion": "Every natural number occurs as an entire term of an infinite sequence satisfying the greedy rule.",
+      "correspondence": "The walk starts at zero. The sectors between the two diagonals implement the upward, leftward and downward runs. The remaining sector runs right. A finite list of bits for each term has length one plus the integer binary logarithm, so zero uses a single false bit. Earlier words are concatenated in index order. Appending a true bit only to the trial enforces the lookahead. The candidate itself is positive, new, admissible and no greater than any admissible rival. The existential quantifier includes indefinite continuation. All positive steps must be least eligible choices. Zero is covered at index zero and cannot recur.",
+      "definitions": "Indices start at $0$. Cells are numbered from $1$ in order of traversal. Each term contributes exactly its own bits, with no separators.",
+      "hypotheses": "The initial zero followed by the least eligible word at every positive index.",
+      "reviewer": "site-review-CNwe_g-I5Giwy0MtwIWWmLr0BNV98FQ2AJQwpDMd2Es",
+      "scope": "The existential quantifier includes indefinite continuation. All positive steps must be least eligible choices. Zero is covered at index zero and cannot recur.",
+      "source_statement": "Start at the origin of the integer lattice and take unit steps right, up, left and down in repeated cycles. The successive runs have lengths $1,1,2,2,3,3,\\ldots$. Call two cells a knight’s move apart if their absolute coordinate differences are $(1,2)$ or $(2,1)$.\n\nWrite $a(0)=0$ as a single zero at the origin. At each later step choose the least unused positive integer whose ordinary binary expansion can be appended along the spiral, one bit per cell, most significant bit first. To test a candidate, also put a temporary $1$ in the cell immediately after its last bit. Among all the ones in the earlier terms, the candidate and this extra cell, no two may be a knight’s move apart. The temporary cell is the first cell of the next term.\n\nDoes there exist an infinite sequence following this rule in which every nonnegative integer occurs? In symbols, must every integer $v\\ge 0$ occur as $a(n)$ for some $n\\ge 0$?"
+    },
+    "dependencies": "Integer coordinates, binary digits of natural numbers, finite lists, and comparisons of natural numbers.",
+    "domains": "Indices start at $0$. Cells are numbered from $1$ in order of traversal. Each term contributes exactly its own bits, with no separators.",
+    "nonvacuity": "Zero occupies one cell. The next two positions can both hold ones. The source table independently checks that the process can start.",
+    "preparer": "site-publication-f735198ea886daaf6bdf6a171c6817163370c8a6",
+    "reviewer": "site-review-CNwe_g-I5Giwy0MtwIWWmLr0BNV98FQ2AJQwpDMd2Es",
+    "source_sha256": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7",
+    "target_digest": "5dad70ee0bd231cc3ee495065fbf4e6d3c8e670fa942679f0040e5cf2cf54cfc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "OEIS A396603, revision 16, lines 5 to 7, 27 and 32, binary spiral rule, coverage conjecture, initial value and index",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon recorded the conjecture in revision eight of OEIS A396603 on June 2, 2026. Open Math Agents gives a conditional reduction to binary words consisting entirely of ones.",
+    "revision": "f735198ea886daaf6bdf6a171c6817163370c8a6",
+    "sha256": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7"
+  },
+  "source_digest": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7",
+  "sources": {
+    "README.md": {
+      "sha256": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Basic\nimport Mathlib.Data.Nat.Log\n\ndef shannonCell : ℕ → ℤ × ℤ\n  | 0 => (0, 0)\n  | i + 1 =>\n    let (x, y) := shannonCell i\n    if -x < y ∧ y < x then (x, y + 1)\n    else if -y < x ∧ x ≤ y then (x - 1, y)\n    else if x < y ∧ y ≤ -x then (x, y - 1)\n    else (x + 1, y)\n\ndef shannonAttack (i j : ℕ) : Prop :=\n  let (x, y) := shannonCell i\n  let (u, v) := shannonCell j\n  ((x - u).natAbs, (y - v).natAbs) = (1, 2) ∨\n    ((x - u).natAbs, (y - v).natAbs) = (2, 1)\n\ndef shannonBits (v : ℕ) : List Bool :=\n  List.ofFn (fun i : Fin (v.log2 + 1) => v.testBit (v.log2 - i.val))\n\ndef shannonPrefix (a : ℕ → ℕ) (n : ℕ) : List Bool :=\n  (List.range n).flatMap fun i => shannonBits (a i)\n\ndef shannonAllowed (a : ℕ → ℕ) (n v : ℕ) : Prop :=\n  let trial := shannonPrefix a n ++ shannonBits v ++ [true]\n  0 < v ∧ (∀ i : ℕ, i < n → a i ≠ v) ∧\n    ∀ i j : ℕ, trial[i]? = some true → trial[j]? = some true → ¬ shannonAttack i j\n\ndef shannonStep (a : ℕ → ℕ) (n : ℕ) : Prop :=\n  shannonAllowed a n (a n) ∧ ∀ v : ℕ, shannonAllowed a n v → a n ≤ v\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a 0 = 0 ∧ (∀ n : ℕ, 0 < n → shannonStep a n) ∧\n    ∀ v : ℕ, ∃ n : ℕ, a n = v\n",
+    "state": "preparing",
+    "target_digest": "5dad70ee0bd231cc3ee495065fbf4e6d3c8e670fa942679f0040e5cf2cf54cfc"
+  },
+  "target_id": "proposition"
+}

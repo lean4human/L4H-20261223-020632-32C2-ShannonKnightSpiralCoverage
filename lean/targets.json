@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5dad70ee0bd231cc3ee495065fbf4e6d3c8e670fa942679f0040e5cf2cf54cfc",
-      "source": {
-        "revision": "f735198ea886daaf6bdf6a171c6817163370c8a6",
-        "path": "README.md",
-        "sha256": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "OEIS A396603, revision 16, lines 5 to 7, 27 and 32, binary spiral rule, coverage conjecture, initial value and index",
-        "prior_credit": "Scott R. Shannon recorded the conjecture in revision eight of OEIS A396603 on June 2, 2026. Open Math Agents gives a conditional reduction to binary words consisting entirely of ones."
-      },
       "reading": {
         "en": {
           "statement": "Start at the origin of the integer lattice and take unit steps right, up, left and down in repeated cycles. The successive runs have lengths $1,1,2,2,3,3,\\ldots$. Call two cells a knight’s move apart if their absolute coordinate differences are $(1,2)$ or $(2,1)$.\n\nWrite $a(0)=0$ as a single zero at the origin. At each later step choose the least unused positive integer whose ordinary binary expansion can be appended along the spiral, one bit per cell, most significant bit first. To test a candidate, also put a temporary $1$ in the cell immediately after its last bit. Among all the ones in the earlier terms, the candidate and this extra cell, no two may be a knight’s move apart. The temporary cell is the first cell of the next term.\n\nDoes there exist an infinite sequence following this rule in which every nonnegative integer occurs? In symbols, must every integer $v\\ge 0$ occur as $a(n)$ for some $n\\ge 0$?",
@@ -35,7 +23,43 @@
           "title": "Shannon 的二进制马步螺旋是否包含所有非负整数？",
           "value": "在马步限制下，每次选取最小可用整数，得到的数列能否成为非负整数的一个排列？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The existential quantifier includes indefinite continuation. All positive steps must be least eligible choices. Zero is covered at index zero and cannot recur.",
+        "correspondence": {
+          "conclusion": "Every natural number occurs as an entire term of an infinite sequence satisfying the greedy rule.",
+          "correspondence": "The walk starts at zero. The sectors between the two diagonals implement the upward, leftward and downward runs. The remaining sector runs right. A finite list of bits for each term has length one plus the integer binary logarithm, so zero uses a single false bit. Earlier words are concatenated in index order. Appending a true bit only to the trial enforces the lookahead. The candidate itself is positive, new, admissible and no greater than any admissible rival. The existential quantifier includes indefinite continuation. All positive steps must be least eligible choices. Zero is covered at index zero and cannot recur.",
+          "definitions": "Indices start at $0$. Cells are numbered from $1$ in order of traversal. Each term contributes exactly its own bits, with no separators.",
+          "hypotheses": "The initial zero followed by the least eligible word at every positive index.",
+          "reviewer": "site-review-CNwe_g-I5Giwy0MtwIWWmLr0BNV98FQ2AJQwpDMd2Es",
+          "scope": "The existential quantifier includes indefinite continuation. All positive steps must be least eligible choices. Zero is covered at index zero and cannot recur.",
+          "source_statement": "Start at the origin of the integer lattice and take unit steps right, up, left and down in repeated cycles. The successive runs have lengths $1,1,2,2,3,3,\\ldots$. Call two cells a knight’s move apart if their absolute coordinate differences are $(1,2)$ or $(2,1)$.\n\nWrite $a(0)=0$ as a single zero at the origin. At each later step choose the least unused positive integer whose ordinary binary expansion can be appended along the spiral, one bit per cell, most significant bit first. To test a candidate, also put a temporary $1$ in the cell immediately after its last bit. Among all the ones in the earlier terms, the candidate and this extra cell, no two may be a knight’s move apart. The temporary cell is the first cell of the next term.\n\nDoes there exist an infinite sequence following this rule in which every nonnegative integer occurs? In symbols, must every integer $v\\ge 0$ occur as $a(n)$ for some $n\\ge 0$?"
+        },
+        "dependencies": "Integer coordinates, binary digits of natural numbers, finite lists, and comparisons of natural numbers.",
+        "domains": "Indices start at $0$. Cells are numbered from $1$ in order of traversal. Each term contributes exactly its own bits, with no separators.",
+        "evidence": {
+          "audit_sha256": "8076e74d80c772fcd59e64a61905591f33df8a2a48ccc2b2f0d70dd60c8ce6c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01b894a3d9bf7f55daf4de142c598daf7a449478b0b67d08643f9e9979b87c6b"
+        },
+        "nonvacuity": "Zero occupies one cell. The next two positions can both hold ones. The source table independently checks that the process can start.",
+        "preparer": "site-publication-f735198ea886daaf6bdf6a171c6817163370c8a6",
+        "reviewer": "site-review-CNwe_g-I5Giwy0MtwIWWmLr0BNV98FQ2AJQwpDMd2Es",
+        "source_sha256": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7",
+        "target_digest": "5dad70ee0bd231cc3ee495065fbf4e6d3c8e670fa942679f0040e5cf2cf54cfc"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "OEIS A396603, revision 16, lines 5 to 7, 27 and 32, binary spiral rule, coverage conjecture, initial value and index",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon recorded the conjecture in revision eight of OEIS A396603 on June 2, 2026. Open Math Agents gives a conditional reduction to binary words consisting entirely of ones.",
+        "revision": "f735198ea886daaf6bdf6a171c6817163370c8a6",
+        "sha256": "3bec96152d651a25302eb62e872f5dd19b9f4967e161febda8a277df4e70dba7"
+      },
+      "state": "ready",
+      "target_digest": "5dad70ee0bd231cc3ee495065fbf4e6d3c8e670fa942679f0040e5cf2cf54cfc"
     }
   }
 }
